@@ -151,7 +151,7 @@ footer a{color:var(--muted);padding:8px 4px;display:inline-block;min-height:36px
 <h1>Hi, I'm <span class="name">Rana Awais Ahmad</span></h1>
 <p class="typing-line"><span class="prefix">I'm a </span><span id="typed">Flutter Developer</span><span class="caret" aria-hidden="true"></span></p>
 <p class="lede">I build cross-platform mobile apps with Flutter, plus the web tools and backends behind them — and I test everything properly before calling it done. Based in Multan, Pakistan, working remotely with clients anywhere.</p>
-<div class="hero-actions"><a class="btn primary" href="#work">View my work ↓</a><button class="btn" type="button" id="downloadCv">Download CV</button><a class="btn" href="#contact">Contact me</a></div>
+<div class="hero-actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn" href="https://awaisranahmad.github.io/portfolio/Rana-Awais-Ahmad-CV.pdf" download>Download CV</a><a class="btn" href="#contact">Contact me</a></div>
 <div class="socials"><a href="https://github.com/Awaisranahmad" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/rana-awais-ahmad" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:rawaisah124@gmail.com">Email</a><a href="https://wa.me/923017155932" target="_blank" rel="noopener">WhatsApp</a></div>
 </div>
 <div class="hero-visual" aria-hidden="true">
@@ -358,50 +358,6 @@ footer a{color:var(--muted);padding:8px 4px;display:inline-block;min-height:36px
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email).then(done, fallback);
     } else { fallback(); }
-  });
-  document.getElementById('downloadCv').addEventListener('click', function(){
-    var cv = [
-      'RANA AWAIS AHMAD',
-      'Flutter & Web Developer - Multan, Pakistan (Remote)',
-      'Email: rawaisah124@gmail.com | WhatsApp: +92 301 7155932',
-      'GitHub: https://github.com/Awaisranahmad',
-      'LinkedIn: https://linkedin.com/in/rana-awais-ahmad',
-      '',
-      'ABOUT',
-      'Flutter developer and BS IT student (5th semester) building cross-platform',
-      'mobile apps, web tools, backends and games. Ships working software with',
-      'automated tests and daily progress reporting. Open to remote freelance',
-      'projects and internships.',
-      '',
-      'SKILLS',
-      'Flutter, Dart, Firebase, REST APIs, Node.js, HTML & CSS, Java,',
-      'Flame game engine, Groq AI integration, Web Bluetooth, Web Serial,',
-      'ESP32 hardware transfer, automated testing, Git & GitHub.',
-      '',
-      'PROJECTS',
-      '1. LED Performance App (Client Project) - web studio converting photos to',
-      '   LED hardware data, sent to ESP32 over USB/Bluetooth. 90/90 tests.',
-      '   Live: https://awaisranahmad.github.io/r-art-led-performance',
-      '2. MediAssist - AI app explaining lab reports and medicine photos in',
-      '   10 languages (Urdu default), Groq AI. 82/82 tests.',
-      '   https://github.com/Awaisranahmad/mediassist-ai-x',
-      '3. Track Builder - puzzle-driving game, 96 levels, Flame engine.',
-      '   251/251 tests. Live: https://awaisranahmad.github.io/track-builder/',
-      '4. Udhaar Tracker - expenses and informal credit ledger with shareable',
-      '   invoices for hostel students. 29/29 tests.',
-      '   https://github.com/Awaisranahmad/udhaar-tracker',
-      '5. Chat App Backend - Node.js REST API for a messaging app. 59/59 tests.',
-      '   https://github.com/Awaisranahmad/chat-app-backend_A',
-      '',
-      'EDUCATION',
-      'BS Information Technology, 5th semester (in progress).'
-    ].join('\n');
-    var blob = new Blob([cv], {type: 'text/plain;charset=utf-8'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = 'Rana-Awais-Ahmad-CV.txt';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
   });
 })();
 </script>
