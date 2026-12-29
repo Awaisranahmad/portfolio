@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat App UI — Awais</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}body{margin:0;background:#0f1115;color:#eee;display:flex;justify-content:center;padding:24px}
+.phone{width:390px;max-width:100%;background:#171a21;border:1px solid #2a2f3a;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.head{padding:18px;background:#1e232e;display:flex;align-items:center;gap:12px}.ava{width:44px;height:44px;border-radius:50%;background:#ff6a1a;display:grid;place-items:center;font-weight:700}
+.head b{font-size:17px}.head span{display:block;color:#9aa3b2;font-size:13px}
+.search{margin:14px;background:#232936;border-radius:14px;padding:12px 14px;color:#8b94a5}
+.chat{display:flex;gap:12px;padding:13px 18px;border-top:1px solid #232936;align-items:center}.chat .ava{width:48px;height:48px;background:#2b6cb0}
+.chat:nth-child(odd) .ava{background:#2f855a}.chat p{margin:2px 0;color:#9aa3b2;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.time{margin-left:auto;color:#8b94a5;font-size:12px;text-align:right}.badge{background:#ff6a1a;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+.convo{padding:18px;background:#12151c;min-height:300px}.msg{max-width:78%;padding:11px 14px;border-radius:18px;margin:8px 0;line-height:1.4}
+.in{background:#232936;border-bottom-left-radius:6px}.out{background:#ff6a1a;margin-left:auto;border-bottom-right-radius:6px}
+.bar{display:flex;gap:10px;padding:14px;background:#1e232e}.bar input{flex:1;background:#232936;border:0;border-radius:999px;padding:13px 16px;color:#eee;outline:none}
+.bar button{background:#ff6a1a;border:0;color:#fff;border-radius:999px;padding:0 20px;font-weight:700;cursor:pointer}
+.note{padding:12px 18px;color:#8b94a5;font-size:13px;text-align:center}
+</style></head><body>
+<div class="phone">
+<div class="head"><div class="ava">A</div><div><b>Chat App</b><span>Online</span></div></div>
+<div class="search">Search chats</div>
+<div class="chat"><div class="ava">S</div><div><b>Sara</b><p>Assalamualaikum, app ready hai?</p></div><div class="time">10:24<br><span class="badge">2</span></div></div>
+<div class="chat"><div class="ava">A</div><div><b>Ali</b><p>Voice note bhej diya hai</p></div><div class="time">09:10</div></div>
+<div class="chat"><div class="ava">M</div><div><b>Mama</b><p>Khana kha liya?</p></div><div class="time">Yesterday</div></div>
+<div class="convo" id="convo">
+<div class="msg in">Hi Awais, chat app ka demo dikhao</div>
+<div class="msg out">Ye raha, login, chat list aur one-to-one chat sab hai</div>
+<div class="msg in">Nice, status bhi hai?</div>
+<div class="msg out">Han, status aur profile bhi add kar sakte hain</div>
+</div>
+<div class="bar"><input id="inp" placeholder="Type a message"><button onclick="send()">Send</button></div>
+<div class="note">Demo UI by Awais — Flutter Android apps & websites</div>
+</div>
+<script>
+function send(){var i=document.getElementById('inp');if(!i.value.trim())return;var d=document.createElement('div');d.className='msg out';d.textContent=i.value;document.getElementById('convo').appendChild(d);i.value='';}
+document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+</script></body></html>
