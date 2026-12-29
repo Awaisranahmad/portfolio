@@ -1,36 +1,91 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chat App UI — Awais</title>
+<title>LinkUp Demo — Awais</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}body{margin:0;background:#0f1115;color:#eee;display:flex;justify-content:center;padding:24px}
-.phone{width:390px;max-width:100%;background:#171a21;border:1px solid #2a2f3a;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.head{padding:18px;background:#1e232e;display:flex;align-items:center;gap:12px}.ava{width:44px;height:44px;border-radius:50%;background:#ff6a1a;display:grid;place-items:center;font-weight:700}
-.head b{font-size:17px}.head span{display:block;color:#9aa3b2;font-size:13px}
-.search{margin:14px;background:#232936;border-radius:14px;padding:12px 14px;color:#8b94a5}
-.chat{display:flex;gap:12px;padding:13px 18px;border-top:1px solid #232936;align-items:center}.chat .ava{width:48px;height:48px;background:#2b6cb0}
-.chat:nth-child(odd) .ava{background:#2f855a}.chat p{margin:2px 0;color:#9aa3b2;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.time{margin-left:auto;color:#8b94a5;font-size:12px;text-align:right}.badge{background:#ff6a1a;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
-.convo{padding:18px;background:#12151c;min-height:300px}.msg{max-width:78%;padding:11px 14px;border-radius:18px;margin:8px 0;line-height:1.4}
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}body{margin:0;background:#0f1115;color:#eee;display:flex;justify-content:center;padding:18px}
+.phone{width:400px;max-width:100%;height:780px;max-height:94vh;background:#171a21;border:1px solid #2a2f3a;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}.screen.on{display:flex}
+.head{padding:16px 18px;background:#1e232e;display:flex;align-items:center;gap:12px}.ava{width:46px;height:46px;border-radius:50%;background:#ff6a1a;display:grid;place-items:center;font-weight:700;flex:none}
+.head b{font-size:18px}.head span{display:block;color:#9aa3b2;font-size:13px}.back{background:none;border:0;color:#eee;font-size:22px;cursor:pointer}
+.body{flex:1;overflow:auto}.search{margin:14px;background:#232936;border-radius:14px;padding:12px 14px;color:#8b94a5}
+.chat{display:flex;gap:12px;padding:13px 18px;border-top:1px solid #232936;align-items:center;cursor:pointer}.chat:hover{background:#1c212b}
+.chat .ava{background:#2b6cb0}.chat p{margin:2px 0;color:#9aa3b2;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.time{margin-left:auto;color:#8b94a5;font-size:12px;text-align:right}.badge{background:#ff6a1a;color:#fff;border-radius:999px;padding:1px 7px}
+.tabs{display:flex;background:#1e232e;border-top:1px solid #2a2f3a}.tabs button{flex:1;background:none;border:0;color:#9aa3b2;padding:14px 4px;cursor:pointer;font-size:13px}
+.tabs button.on{color:#ff6a1a;font-weight:700}
+.convo{flex:1;overflow:auto;padding:18px;background:#12151c}.msg{max-width:78%;padding:11px 14px;border-radius:18px;margin:8px 0;line-height:1.4;width:fit-content}
 .in{background:#232936;border-bottom-left-radius:6px}.out{background:#ff6a1a;margin-left:auto;border-bottom-right-radius:6px}
 .bar{display:flex;gap:10px;padding:14px;background:#1e232e}.bar input{flex:1;background:#232936;border:0;border-radius:999px;padding:13px 16px;color:#eee;outline:none}
-.bar button{background:#ff6a1a;border:0;color:#fff;border-radius:999px;padding:0 20px;font-weight:700;cursor:pointer}
-.note{padding:12px 18px;color:#8b94a5;font-size:13px;text-align:center}
+.btn{background:#ff6a1a;border:0;color:#fff;border-radius:999px;padding:13px 22px;font-weight:700;cursor:pointer}
+.login{padding:34px 26px;text-align:center}.logo{width:84px;height:84px;border-radius:24px;background:#ff6a1a;display:grid;place-items:center;font-size:38px;font-weight:800;margin:30px auto 16px}
+.login input{width:100%;background:#232936;border:1px solid #2a2f3a;border-radius:14px;padding:15px;color:#eee;margin:8px 0;font-size:16px}
+.login .btn{width:100%;margin-top:12px;padding:16px}.muted{color:#9aa3b2;font-size:14px}
+.status{display:flex;gap:14px;padding:16px 18px;overflow:auto}.st{text-align:center;font-size:12px;color:#cbd5e1}.ring{width:62px;height:62px;border-radius:50%;border:3px solid #ff6a1a;display:grid;place-items:center;font-weight:700;background:#2b6cb0;margin-bottom:6px}
+.card{margin:14px 18px;background:#1e232e;border:1px solid #2a2f3a;border-radius:18px;padding:16px}.price{color:#ff6a1a;font-weight:800;font-size:18px}
+.prod{height:120px;border-radius:14px;background:linear-gradient(135deg,#2b6cb0,#ff6a1a);display:grid;place-items:center;font-size:42px;margin-bottom:12px}
 </style></head><body>
 <div class="phone">
-<div class="head"><div class="ava">A</div><div><b>Chat App</b><span>Online</span></div></div>
-<div class="search">Search chats</div>
-<div class="chat"><div class="ava">S</div><div><b>Sara</b><p>Assalamualaikum, app ready hai?</p></div><div class="time">10:24<br><span class="badge">2</span></div></div>
-<div class="chat"><div class="ava">A</div><div><b>Ali</b><p>Voice note bhej diya hai</p></div><div class="time">09:10</div></div>
-<div class="chat"><div class="ava">M</div><div><b>Mama</b><p>Khana kha liya?</p></div><div class="time">Yesterday</div></div>
-<div class="convo" id="convo">
-<div class="msg in">Hi Awais, chat app ka demo dikhao</div>
-<div class="msg out">Ye raha, login, chat list aur one-to-one chat sab hai</div>
-<div class="msg in">Nice, status bhi hai?</div>
-<div class="msg out">Han, status aur profile bhi add kar sakte hain</div>
+<!-- LOGIN -->
+<div class="screen on" id="s-login"><div class="login">
+<div class="logo">L</div><h1>LinkUp</h1><p class="muted">Phone number se sign up karo</p>
+<input id="name" placeholder="Your name" value="Awais"><input id="phone" placeholder="+92 3xx xxxxxxx" value="+92 301 7155932">
+<button class="btn" onclick="go('chats')">Continue</button><p class="muted">Demo app by Awais — Flutter developer</p>
+</div></div>
+<!-- CHATS -->
+<div class="screen" id="s-chats">
+<div class="head"><div class="ava">L</div><div><b>LinkUp</b><span>Chats</span></div></div>
+<div class="body"><div class="search">Search chats</div><div id="chatlist"></div></div>
+<div class="tabs"><button class="on" onclick="go('chats')">Chats</button><button onclick="go('status')">Status</button><button onclick="go('sell')">Sell</button><button onclick="go('profile')">Profile</button></div>
 </div>
-<div class="bar"><input id="inp" placeholder="Type a message"><button onclick="send()">Send</button></div>
-<div class="note">Demo UI by Awais — Flutter Android apps & websites</div>
+<!-- CONVO -->
+<div class="screen" id="s-convo">
+<div class="head"><button class="back" onclick="go('chats')">‹</button><div class="ava" id="cava">S</div><div><b id="cname">Sara</b><span>online</span></div></div>
+<div class="convo" id="msgs"></div>
+<div class="bar"><input id="inp" placeholder="Type a message"><button class="btn" onclick="send()">Send</button></div>
+</div>
+<!-- STATUS -->
+<div class="screen" id="s-status">
+<div class="head"><div class="ava">L</div><div><b>Status</b><span>Recent updates</span></div></div>
+<div class="body"><div class="status">
+<div class="st"><div class="ring">+</div>My status</div><div class="st"><div class="ring">S</div>Sara</div>
+<div class="st"><div class="ring" style="background:#2f855a">A</div>Ali</div><div class="st"><div class="ring" style="background:#805ad5">M</div>Mama</div>
+</div><div class="card"><b>Sara</b><p class="muted">New product photo lagayi hai, Sell tab mein dekho.</p></div></div>
+<div class="tabs"><button onclick="go('chats')">Chats</button><button class="on">Status</button><button onclick="go('sell')">Sell</button><button onclick="go('profile')">Profile</button></div>
+</div>
+<!-- SELL -->
+<div class="screen" id="s-sell">
+<div class="head"><div class="ava">L</div><div><b>Sell</b><span>Products</span></div></div>
+<div class="body">
+<div class="card"><div class="prod">👟</div><b>Running Shoes</b><p class="muted">Size 42, almost new</p><span class="price">R450</span> <button class="btn" onclick="openChat('Sara')">Chat seller</button></div>
+<div class="card"><div class="prod">📱</div><b>Android Phone</b><p class="muted">128GB, good condition</p><span class="price">R2,800</span> <button class="btn" onclick="openChat('Ali')">Chat seller</button></div>
+<button class="btn" style="margin:6px 18px 18px" onclick="alert('Demo: yahan product post hoga')">+ Post product</button>
+</div>
+<div class="tabs"><button onclick="go('chats')">Chats</button><button onclick="go('status')">Status</button><button class="on">Sell</button><button onclick="go('profile')">Profile</button></div>
+</div>
+<!-- PROFILE -->
+<div class="screen" id="s-profile">
+<div class="head"><div class="ava">A</div><div><b id="pname">Awais</b><span>+92 301 7155932</span></div></div>
+<div class="body"><div class="card"><b>About</b><p class="muted">Flutter developer. Android apps aur websites banata hun.</p></div>
+<div class="card"><b>My products</b><p class="muted">2 products posted</p></div>
+<button class="btn" style="margin:6px 18px" onclick="go('login')">Logout</button></div>
+<div class="tabs"><button onclick="go('chats')">Chats</button><button onclick="go('status')">Status</button><button onclick="go('sell')">Sell</button><button class="on">Profile</button></div>
+</div>
 </div>
 <script>
-function send(){var i=document.getElementById('inp');if(!i.value.trim())return;var d=document.createElement('div');d.className='msg out';d.textContent=i.value;document.getElementById('convo').appendChild(d);i.value='';}
+var data={
+Sara:[["in","Hi Awais, LinkUp app ready hai?"],["out","Han, phone sign up, profile aur chat sab hai"],["in","Status aur Sell bhi?"],["out","Han dono hain, neeche tabs dekho"]],
+Ali:[["in","Bhai shoes abhi available hain?"],["out","Han available hain"],["in","Price final hai?"]],
+Mama:[["in","Khana kha liya?"],["out","Han kha liya"]]
+};
+var cur='Sara';
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});document.getElementById('s-'+id).classList.add('on');if(id==='chats')renderList();}
+function renderList(){var h='';Object.keys(data).forEach(function(n){var last=data[n][data[n].length-1][1];
+h+='<div class="chat" onclick="openChat(\''+n+'\')"><div class="ava">'+n[0]+'</div><div><b>'+n+'</b><p>'+last+'</p></div><div class="time">10:24</div></div>';});
+document.getElementById('chatlist').innerHTML=h;}
+function openChat(n){cur=n;document.getElementById('cname').textContent=n;document.getElementById('cava').textContent=n[0];renderMsgs();go('convo');}
+function renderMsgs(){document.getElementById('msgs').innerHTML=data[cur].map(function(m){return '<div class="msg '+m[0]+'"></div>'}).join('');
+var els=document.querySelectorAll('#msgs .msg');data[cur].forEach(function(m,i){els[i].textContent=m[1]});}
+function send(){var i=document.getElementById('inp');if(!i.value.trim())return;data[cur].push(['out',i.value]);i.value='';renderMsgs();
+setTimeout(function(){data[cur].push(['in','Okay, samajh gaya 👍']);renderMsgs();},900);}
 document.getElementById('inp').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+renderList();
 </script></body></html>
